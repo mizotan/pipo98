@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi-po Ver.98 — Handheld 8-Bit Chiptune Studio | BONSAI PROJECT (盆栽企画)</title>
+
+  <!-- 1. 基本SEO・メタ情報 -->
+  <meta name="description" content="Pi-po Ver.98 — Touch, Beep, Groove. An 8-bit chiptune synthesizer &amp; 3-channel sequencer with 5 hardware skins and WAV export. Visual assembly guide by BONSAI PROJECT (盆栽企画).">
+  <meta name="keywords" content="Pi-po Ver.98,pipo98,Chiptune,8-bit Synthesizer,PC-9801,PSG,Sequencer,盆栽企画,BONSAI PROJECT,Android App">
+  <meta name="author" content="BONSAI PROJECT (盆栽企画)">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#E6E1D3">
+
+  <!-- 2. 正規URL・多言語アノテーション -->
+  <link rel="canonical" href="https://mizotan.github.io/pipo98/">
+  <link rel="alternate" hreflang="ja" href="https://mizotan.github.io/pipo98/">
+  <link rel="alternate" hreflang="en" href="https://mizotan.github.io/pipo98/">
+  <link rel="alternate" hreflang="x-default" href="https://mizotan.github.io/pipo98/">
+
+  <!-- 3. ファビコン -->
+  <link rel="icon" type="image/png" href="app-icon.png">
+  <link rel="apple-touch-icon" href="app-icon.png">
+
+  <!-- 4. OGP (Open Graph Protocol) / Twitter Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pi-po Ver.98 — BONSAI PROJECT">
+  <meta property="og:title" content="Pi-po Ver.98 — Handheld 8-Bit Chiptune Studio">
+  <meta property="og:description" content="Touch. Beep. Groove. Visual Assembly Manual &amp; Official Portal for Pi-po Ver.98 by BONSAI PROJECT (盆栽企画).">
+  <meta property="og:url" content="https://mizotan.github.io/pipo98/">
+  <meta property="og:image" content="https://mizotan.github.io/pipo98/app-icon.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pi-po Ver.98 — Handheld 8-Bit Chiptune Studio">
+  <meta name="twitter:description" content="8-Bit PSG Synthesizer &amp; 3-CH Sequencer. Visual Quick-Start Manual.">
+  <meta name="twitter:image" content="https://mizotan.github.io/pipo98/app-icon.png">
+
+  <!-- 5. 構造化データ (JSON-LD / Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Pi-po Ver.98",
+    "url": "https://mizotan.github.io/pipo98/",
+    "image": "https://mizotan.github.io/pipo98/app-icon.png",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Android",
+    "description": "Handheld 8-bit chiptune synthesizer and 3-channel sequencer with 5 hardware skins and WAV export.",
+    "inLanguage": ["en", "ja"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "BONSAI PROJECT",
+      "alternateName": "盆栽企画",
+      "url": "https://mizotan.github.io/bonsaiproject/",
+      "logo": "https://mizotan.github.io/bonsaiproject/rogo.png",
+      "email": "bonsai.project.2026@gmail.com"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      /* OLD-PC Industrial Ivory & Technical Manual Palette */
+      --paper-bg: #E6E1D3;
+      --paper-card: #F4F0E6;
+      --paper-sub: #D6D0C2;
+      --ink: #242220;
+      --ink-muted: #595349;
+      --border-light: #F7F4EB;
+      --border-dark: #8C8577;
+      --accent-red: #B8332A;
+      --accent-coral: #F28B7D;
+      --crt-bg: #0B140E;
+      --crt-green: #33FF66;
+      --ch1-amber: #F6AA00;
+      --ch2-cyan: #00A8E8;
+      --ch3-green: #03AF7A;
+      --m1-cyan: #00d2ff;
+      --m2-green: #00e676;
+      --m3-purple: #d580ff;
+      --m4-red: #ff3b30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background-color: #1A1816;
+      background-image:
+        radial-gradient(rgba(36, 34, 32, 0.12) 1px, transparent 0),
+        linear-gradient(180deg, #E6E1D3 0%, #D8D1C1 100%);
+      background-size: 18px 18px, 100% 100%;
+      color: var(--ink);
+      font-family: "Courier New", Courier, "Hiragino Kaku Gothic ProN", "MS Gothic", monospace, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* レトロワークステーション風スクロールバー */
+    ::-webkit-scrollbar {
+      width: 12px;
+      background: var(--paper-sub);
+    }
+    ::-webkit-scrollbar-track {
+      background: #C5BEAF;
+      border-left: 2px inset var(--border-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--paper-bg);
+      border: 2px outset var(--border-light);
+    }
+
+    /* 外枠マニュアルブックレット */
+    .manual-wrapper {
+      max-width: 920px;
+      margin: 24px auto 48px;
+      padding: 0 14px;
+    }
+
+    .manual-book {
+      background: var(--paper-bg);
+      border: 4px outset var(--border-light);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), inset 0 0 0 2px var(--border-dark);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* 四隅のプラスネジ装飾 */
+    .corner-screw {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #CFC8B8, #8C8577);
+      border: 1.5px solid var(--ink);
+      box-shadow: inset 1px 1px 0 #FFF, 1px 1px 2px rgba(0,0,0,0.35);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .corner-screw::before, .corner-screw::after {
+      content: "";
+      position: absolute;
+      background: var(--ink);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .corner-screw::before { width: 8px; height: 1.5px; }
+    .corner-screw::after { width: 1.5px; height: 8px; }
+    .corner-screw.tl { top: 10px; left: 10px; }
+    .corner-screw.tr { top: 10px; right: 10px; }
+    .corner-screw.bl { bottom: 10px; left: 10px; }
+    .corner-screw.br { bottom: 10px; right: 10px; }
+
+    /* トップシステムバー */
+    .manual-topbar {
+      background: var(--paper-sub);
+      border-bottom: 3px groove var(--border-dark);
+      padding: 10px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+    }
+    .red-tag {
+      background: var(--accent-red);
+      color: #FFF;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+    }
+    .fdd-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #14171A;
+      color: #A0AAB4;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      border: 1px inset rgba(255,255,255,0.2);
+    }
+    .fdd-led {
+      width: 9px;
+      height: 5px;
+      background: #2ECC71;
+      box-shadow: 0 0 6px #2ECC71;
+      border-radius: 1px;
+      animation: blinkFdd 3s infinite;
+    }
+    @keyframes blinkFdd {
+      0%, 92%, 100% { background: #2ECC71; box-shadow: 0 0 6px #2ECC71; }
+      95% { background: #FF3B30; box-shadow: 0 0 8px #FF3B30; }
+    }
+
+    /* ヒーローセクション（IKEAマニュアルの表紙風） */
+    .hero-cover {
+      padding: 36px 28px 30px;
+      border-bottom: 3px double var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(244,240,230,0.6) 0%, rgba(230,225,211,0.2) 100%);
+    }
+    .app-icon-frame {
+      width: 128px;
+      height: 128px;
+      background: var(--paper-card);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s ease;
+    }
+    .app-icon-frame:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .app-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .hero-title-block h1 {
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .hero-sub {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: var(--accent-red);
+      letter-spacing: 0.14em;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* ピクトグラム仕様バッジ列 */
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      box-shadow: 2px 2px 0 rgba(36, 34, 32, 0.2);
+    }
+
+    /* ストアボタン＆ステータスバー */
+    .hero-cta-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--paper-card);
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 3px;
+      letter-spacing: 0.08em;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--crt-green);
+      box-shadow: 0 0 6px var(--crt-green);
+    }
+    .btn-play-store {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-red);
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.82rem;
+      padding: 8px 18px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-play-store:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* メインコンテンツ領域 */
+    .manual-body {
+      padding: 28px 24px 36px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-code {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================
+       IKEA-Style Assembly Manual Grid (Non-Verbal Visual Guide)
+       ========================================================= */
+    .ikea-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .ikea-panel {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 14px 14px 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 195px;
+      box-shadow: 5px 5px 0 rgba(36, 34, 32, 0.16);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ikea-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 6px 7px 0 rgba(36, 34, 32, 0.24);
+    }
+
+    .ikea-panel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .ikea-step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper-card);
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ikea-caption {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--paper-sub);
+      padding: 3px 9px;
+      border: 1.5px solid var(--ink);
+      letter-spacing: 0.05em;
+    }
+
+    .ikea-svg-stage {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 0;
+    }
+    .ikea-svg-stage svg {
+      width: 100%;
+      max-width: 360px;
+      height: 115px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+    }
+
+    .ikea-micro-hint {
+      border-top: 1px dashed var(--border-dark);
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: var(--ink-muted);
+    }
+    .ikea-micro-hint span.ja {
+      font-weight: normal;
+      font-size: 0.68rem;
+    }
+
+    /* =========================================================
+       5 Hardware Shell Skins Visual Swatch Bar
+       ========================================================= */
+    .skin-showcase {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .skin-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 3px 3px 0 rgba(36, 34, 32, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .skin-preview {
+      width: 100%;
+      height: 54px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    /* 各スキンのビジュアル表現 */
+    .skin-oldpc {
+      background: linear-gradient(160deg, #E8E3D5 0%, #CFC8B8 100%);
+    }
+    .skin-normal {
+      background: linear-gradient(160deg, #2C323D 0%, #171B22 100%);
+    }
+    .skin-cyber {
+      background: repeating-linear-gradient(135deg, #0B0E11, #0B0E11 8px, #1B2228 8px, #1B2228 16px);
+      border-top: 4px solid #FFB000;
+    }
+    .skin-steam {
+      background: linear-gradient(160deg, #4A2C11 0%, #241308 100%);
+      border-color: #C59B27;
+    }
+    .skin-kidspop {
+      background: linear-gradient(160deg, #FFE169 0%, #FFBD59 100%);
+      border-color: #FF85B3;
+      border-radius: 10px;
+    }
+    .skin-scope-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #07100A;
+      border: 2px solid currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .skin-name {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+    .skin-tag {
+      font-size: 0.62rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================
+       Interactive Sound Preview Bar (Optional Web Audio Beep)
+       ========================================================= */
+    .demo-synth-bar {
+      background: var(--crt-bg);
+      color: var(--crt-green);
+      border: 3px inset var(--border-dark);
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: inset 0 0 18px rgba(51, 255, 102, 0.15);
+    }
+    .demo-synth-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+    .demo-pad-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .demo-pad-btn {
+      background: #1B241E;
+      color: var(--crt-green);
+      border: 1.5px solid var(--crt-green);
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 900;
+      border-radius: 3px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #00441B;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+    .demo-pad-btn:hover {
+      background: rgba(51, 255, 102, 0.2);
+    }
+    .demo-pad-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* =========================================================
+       Legal & Official Portal Navigation (IKEA Tool Parts Style)
+       ========================================================= */
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .pc98-ext-card {
+      background: var(--paper-card);
+      color: var(--ink);
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: 4px 4px 0 var(--border-dark);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .pc98-ext-card:hover {
+      background: #FFFFFF;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .pc98-ext-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .pc98-ext-card svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--ink);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ext-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+    .ext-sub {
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+    }
+
+    /* フッター・盆栽企画クレジット */
+    .manual-footer {
+      background: var(--paper-sub);
+      border-top: 3px groove var(--border-dark);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-logo-mini {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: #000;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+    }
+    .brand-text-title {
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+    .brand-text-sub {
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+    .footer-meta {
+      text-align: right;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .footer-meta a {
+      color: var(--ink);
+      font-weight: 900;
+      text-decoration: underline;
+    }
+
+    /* モバイル最適化 */
+    @media (max-width: 720px) {
+      .hero-cover {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+        padding: 28px 18px 24px;
+      }
+      .spec-strip, .hero-cta-row {
+        justify-content: center;
+      }
+      .ikea-grid {
+        grid-template-columns: 1fr;
+      }
+      .skin-showcase {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .legal-grid {
+        grid-template-columns: 1fr;
+      }
+      .manual-footer {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-meta {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="manual-wrapper">
+    <main class="manual-book">
+      <!-- 四隅のネジ頭デカール -->
+      <span class="corner-screw tl" aria-hidden="true"></span>
+      <span class="corner-screw tr" aria-hidden="true"></span>
+      <span class="corner-screw bl" aria-hidden="true"></span>
+      <span class="corner-screw br" aria-hidden="true"></span>
+
+      <!-- トップバー -->
+      <header class="manual-topbar">
+        <div class="topbar-left">
+          <span class="red-tag">20th Century Style</span>
+          <span>Pi-po Ver.98 // VISUAL QUICK-START GUIDE</span>
+        </div>
+        <div class="fdd-indicator" title="FLOPPY DISK READY">
+          <span class="fdd-led"></span>
+          <span>FDD READY</span>
+        </div>
+      </header>
+
+      <!-- 表紙ヒーローエリア -->
+      <section class="hero-cover" aria-label="Product Overview">
+        <div class="app-icon-frame">
+          <img src="app-icon.png" alt="Pi-po Ver.98 App Icon" class="app-icon-img" onerror="this.src='https://mizotan.github.io/bonsaiproject/rogo.png'">
+        </div>
+
+        <div class="hero-title-block">
+          <h1>Pi-po Ver.98</h1>
+          <div class="hero-sub">Handheld 8-Bit Chiptune Studio</div>
+
+          <!-- 直感ピクトグラムバッジ -->
+          <div class="spec-strip">
+            <span class="spec-pill">🎛️ 100–2500Hz PSG</span>
+            <span class="spec-pill">🎹 M1–M4 PADS</span>
+            <span class="spec-pill">📟 3-CH SEQUENCER</span>
+            <span class="spec-pill">💾 5 DISK SLOTS + WAV</span>
+            <span class="spec-pill">🎨 5 HARDWARE SKINS</span>
+          </div>
+
+          <!-- リリースステータス＆ストア導線（公開時にコメント解除で切替可能） -->
+          <div class="hero-cta-row">
+            <span class="status-badge">
+              <span class="status-dot"></span>
+              GOOGLE PLAY : COMING SOON
+            </span>
+            <!-- ★ストア公開時は以下のコメントアウトを解除してください -->
+            <!--
+            <a href="https://play.google.com/store/apps/details?id=com.bonsai.pipo98" class="btn-play-store">
+              ▶ GET IT ON GOOGLE PLAY
+            </a>
+            -->
+          </div>
+        </div>
+      </section>
+
+      <div class="manual-body">
+
+        <!-- インタラクティブ試聴バー（タップで実際のピコピコ音が鳴る！） -->
+        <div class="demo-synth-bar" aria-label="Interactive Beep Preview">
+          <div class="demo-synth-label">
+            <span>🔊 TAP TO TEST 8-BIT PSG BEEP :</span>
+          </div>
+          <div class="demo-pad-group">
+            <button type="button" class="demo-pad-btn" onclick="playDemoBeep(2000, 0.08, 'square')">PI (2000Hz)</button>
+            <button type="button" class="demo-pad-btn" onclick="playDemoBeep(1000, 0.09, 'square')">PO (1000Hz)</button>
+            <button type="button" class="demo-pad-btn" onclick="playDemoChord()">▶ 3-CH CHORD</button>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             IKEA-Style Non-Verbal Visual Manual (6 Steps)
+             ========================================================= -->
+        <div class="section-head">
+          <h2>🔧 HOW IT WORKS // 組み立て式ビジュアル図解</h2>
+          <span class="section-code">NO TEXT NEEDED — FOLLOW THE ARROWS</span>
+        </div>
+
+        <div class="ikea-grid">
+
+          <!-- STEP 1: TONE & M4 (Slide Meter -> Sound) -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">1</div>
+              <div class="ikea-caption">PITCH &amp; LEN ➔ M4</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 1: Slide Pitch and Length to shape M4 tone">
+                <!-- Stair Meter Bars -->
+                <rect x="16" y="68" width="11" height="16" fill="#00E676" stroke="#242220" stroke-width="2"/>
+                <rect x="32" y="56" width="11" height="28" fill="#00E676" stroke="#242220" stroke-width="2"/>
+                <rect x="48" y="42" width="11" height="42" fill="#FFEA00" stroke="#242220" stroke-width="2"/>
+                <rect x="64" y="26" width="11" height="58" fill="#FF3D00" stroke="#242220" stroke-width="2"/>
+                <rect x="80" y="14" width="11" height="70" fill="#E6E1D3" stroke="#242220" stroke-width="2" stroke-dasharray="3 2"/>
+                <!-- Slide Arrows -->
+                <path d="M22 18 H68" stroke="#242220" stroke-width="2.5"/>
+                <polyline points="28,13 20,18 28,23" fill="none"/>
+                <polyline points="62,13 70,18 62,23" fill="none"/>
+                <!-- Hand / Finger Icon -->
+                <circle cx="69" cy="26" r="6" fill="#B8332A" stroke="none"/>
+                <!-- Arrow to Oscilloscope -->
+                <path d="M104 52 H134" stroke-width="2.5"/>
+                <polyline points="128,46 136,52 128,58"/>
+                <!-- Circular Oscilloscope -->
+                <circle cx="172" cy="52" r="28" fill="#0B140E" stroke="#242220" stroke-width="3"/>
+                <path d="M150 52 H158 V38 H168 V66 H178 V38 H186 V52 H194" stroke="#33FF66" stroke-width="2.2" fill="none"/>
+                <!-- Arrow to M4 Pad -->
+                <path d="M208 52 H234" stroke-width="2.5"/>
+                <polyline points="228,46 236,52 228,58"/>
+                <!-- M4 Pad Box -->
+                <rect x="244" y="24" width="56" height="56" rx="8" fill="#B8332A" stroke="#242220" stroke-width="3"/>
+                <circle cx="256" cy="36" r="4" fill="#FFEA00" stroke="none"/>
+                <text x="272" y="60" text-anchor="middle" font-size="18" font-weight="900" fill="#FFF" stroke="none">M4</text>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>SLIDE METER = AUTO SYNC M4</span>
+              <span class="ja">バーをなぞって音作り ➔ M4に自動反映</span>
+            </div>
+          </article>
+
+          <!-- STEP 2: KEEP TO M1-M3 (Assign Custom Tones) -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">2</div>
+              <div class="ikea-caption">KEEP ➔ M1 / M2 / M3</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 2: Save favorite sounds to M1, M2, M3 pads">
+                <!-- M4 Source -->
+                <rect x="16" y="28" width="50" height="50" rx="6" fill="#B8332A" stroke="#242220" stroke-width="2.5"/>
+                <text x="41" y="59" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF" stroke="none">M4</text>
+                <!-- KEEP Button -->
+                <rect x="86" y="38" width="64" height="30" rx="4" fill="#D6D0C2" stroke="#242220" stroke-width="2.5"/>
+                <text x="118" y="58" text-anchor="middle" font-size="12" font-weight="900" fill="#242220" stroke="none">▶ KEEP</text>
+                <!-- Branching Arrows -->
+                <path d="M68 53 H84"/>
+                <path d="M152 53 H178"/>
+                <path d="M178 22 V84"/>
+                <path d="M178 22 H202"/><polyline points="196,17 204,22 196,27"/>
+                <path d="M178 53 H202"/><polyline points="196,48 204,53 196,58"/>
+                <path d="M178 84 H202"/><polyline points="196,79 204,84 196,89"/>
+                <!-- M1, M2, M3 Pads -->
+                <rect x="210" y="8" width="88" height="26" rx="5" fill="#F4F0E6" stroke="#242220" stroke-width="2.5"/>
+                <circle cx="224" cy="21" r="4.5" fill="#00d2ff" stroke="#242220" stroke-width="1.5"/>
+                <text x="260" y="26" text-anchor="middle" font-size="13" font-weight="900" fill="#242220" stroke="none">PAD M1</text>
+
+                <rect x="210" y="40" width="88" height="26" rx="5" fill="#F4F0E6" stroke="#242220" stroke-width="2.5"/>
+                <circle cx="224" cy="53" r="4.5" fill="#00e676" stroke="#242220" stroke-width="1.5"/>
+                <text x="260" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#242220" stroke="none">PAD M2</text>
+
+                <rect x="210" y="72" width="88" height="26" rx="5" fill="#F4F0E6" stroke="#242220" stroke-width="2.5"/>
+                <circle cx="224" cy="85" r="4.5" fill="#d580ff" stroke="#242220" stroke-width="1.5"/>
+                <text x="260" y="90" text-anchor="middle" font-size="13" font-weight="900" fill="#242220" stroke="none">PAD M3</text>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>TAP [▶M1–M3] TO STOCK TONE</span>
+              <span class="ja">気に入った音をM1〜M3へキープ</span>
+            </div>
+          </article>
+
+          <!-- STEP 3: STEP REC (Tap Pads -> Calculator LCD Sequencer) -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">3</div>
+              <div class="ikea-caption">TAP PADS ➔ STEP REC</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 3: Tap M1 to M4 or REST to input notes into the LCD sequencer">
+                <!-- 2x2 Pad Grid + REST -->
+                <rect x="14" y="14" width="34" height="34" rx="4" fill="#F4F0E6" stroke="#242220" stroke-width="2.2"/>
+                <text x="31" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">M1</text>
+                <rect x="54" y="14" width="34" height="34" rx="4" fill="#F4F0E6" stroke="#242220" stroke-width="2.2"/>
+                <text x="71" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">M2</text>
+                <rect x="14" y="54" width="34" height="34" rx="4" fill="#F4F0E6" stroke="#242220" stroke-width="2.2"/>
+                <text x="31" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">M3</text>
+                <rect x="54" y="54" width="34" height="34" rx="4" fill="#B8332A" stroke="#242220" stroke-width="2.2"/>
+                <text x="71" y="76" text-anchor="middle" font-size="11" font-weight="900" fill="#FFF" stroke="none">M4</text>
+                <!-- Arrow -->
+                <path d="M98 52 H128" stroke-width="2.5"/>
+                <polyline points="122,46 130,52 122,58"/>
+                <!-- CRT Calculator LCD Screen -->
+                <rect x="138" y="14" width="166" height="76" rx="5" fill="#0B140E" stroke="#242220" stroke-width="3"/>
+                <rect x="146" y="24" width="34" height="24" rx="2" fill="#1B2A20" stroke="#33FF66" stroke-width="1.5"/>
+                <text x="163" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#33FF66" stroke="none">C5</text>
+                <rect x="184" y="24" width="34" height="24" rx="2" fill="#1B2A20" stroke="#33FF66" stroke-width="1.5"/>
+                <text x="201" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#33FF66" stroke="none">E5</text>
+                <rect x="222" y="24" width="34" height="24" rx="2" fill="#1B2A20" stroke="#33FF66" stroke-width="1.5"/>
+                <text x="239" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#33FF66" stroke="none">G5</text>
+                <rect x="260" y="24" width="34" height="24" rx="2" fill="#B8332A" stroke="#FAF500" stroke-width="2"/>
+                <text x="277" y="40" text-anchor="middle" font-size="11" font-weight="900" fill="#FFF" stroke="none">C6</text>
+                <!-- Step Rec Indicator -->
+                <text x="221" y="74" text-anchor="middle" font-size="10" font-weight="900" fill="#FAF500" stroke="none">● REC + [REST] + [DEL]</text>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>CALCULATOR-STYLE NOTE ENTRY</span>
+              <span class="ja">電卓感覚でパッドを叩いてステップ入力</span>
+            </div>
+          </article>
+
+          <!-- STEP 4: DIRECT REPLACE (Tap LCD Step -> Tap Pad to Overwrite) -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">4</div>
+              <div class="ikea-caption">TAP CELL ➔ REPLACE</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 4: Tap any step cell on the monitor, then tap a pad to replace that single note">
+                <!-- LCD Cell Selected -->
+                <rect x="18" y="24" width="110" height="56" rx="4" fill="#0B140E" stroke="#242220" stroke-width="2.5"/>
+                <rect x="30" y="36" width="36" height="32" rx="3" fill="#1B2A20" stroke="#595349" stroke-width="1.5"/>
+                <text x="48" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="#33FF66" stroke="none">C5</text>
+                <!-- Highlighted Step Cell -->
+                <rect x="74" y="34" width="42" height="36" rx="3" fill="#B8332A" stroke="#FAF500" stroke-width="2.5" stroke-dasharray="3 2"/>
+                <text x="95" y="56" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF" stroke="none">#02</text>
+                <!-- Plus Symbol -->
+                <path d="M148 52 H168 M158 42 V62" stroke="#242220" stroke-width="3"/>
+                <!-- Pad Tap -->
+                <rect x="184" y="28" width="48" height="48" rx="6" fill="#F4F0E6" stroke="#242220" stroke-width="2.5"/>
+                <text x="208" y="57" text-anchor="middle" font-size="13" font-weight="900" fill="#242220" stroke="none">M2</text>
+                <!-- Arrow to Updated Cell -->
+                <path d="M242 52 H262" stroke-width="2.5"/>
+                <polyline points="256,46 264,52 256,58"/>
+                <rect x="268" y="34" width="38" height="36" rx="3" fill="#03AF7A" stroke="#242220" stroke-width="2.5"/>
+                <text x="287" y="57" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF" stroke="none">A5</text>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>1-POINT PINPOINT NOTE EDIT</span>
+              <span class="ja">画面の音符をタップ ➔ パッドで1音差し替え</span>
+            </div>
+          </article>
+
+          <!-- STEP 5: 3-CH ORCHESTRA & 2-TAP MUTE -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">5</div>
+              <div class="ikea-caption">3-CH PLAY &amp; 2-TAP MUTE</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 5: 3-Channel ensemble playback and double-tap channel tab to mute">
+                <!-- 3 Channel Bars -->
+                <rect x="16" y="12" width="145" height="22" rx="3" fill="#F6AA00" stroke="#242220" stroke-width="2"/>
+                <text x="88" y="27" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">CH1 : SQUARE</text>
+
+                <rect x="16" y="42" width="145" height="22" rx="3" fill="#4DC4FF" stroke="#242220" stroke-width="2"/>
+                <text x="88" y="57" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">CH2 : SQUARE</text>
+
+                <rect x="16" y="72" width="145" height="22" rx="3" fill="#03AF7A" stroke="#242220" stroke-width="2"/>
+                <text x="88" y="87" text-anchor="middle" font-size="11" font-weight="900" fill="#FFF" stroke="none">CH3 : TRIANGLE</text>
+
+                <!-- Double Tap Gesture on Tab -->
+                <circle cx="152" cy="18" r="9" fill="none" stroke="#B8332A" stroke-width="2"/>
+                <circle cx="152" cy="18" r="14" fill="none" stroke="#B8332A" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <text x="196" y="23" font-size="10" font-weight="900" fill="#B8332A" stroke="none">×2 TAP = 🔇MUTE</text>
+
+                <!-- Play Button -->
+                <rect x="190" y="42" width="114" height="48" rx="6" fill="#FAF500" stroke="#242220" stroke-width="3"/>
+                <polygon points="214,54 214,78 234,66" fill="#242220" stroke="none"/>
+                <text x="266" y="71" text-anchor="middle" font-size="14" font-weight="900" fill="#242220" stroke="none">PLAY</text>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>3-CH HARMONY // 2-TAP TAB = MUTE</span>
+              <span class="ja">3和音アンサンブル ／ タブ2回タップでミュート</span>
+            </div>
+          </article>
+
+          <!-- STEP 6: 5 DISK SLOTS, HOLD LOCK & WAV EXPORT -->
+          <article class="ikea-panel">
+            <div class="ikea-panel-top">
+              <div class="ikea-step-num">6</div>
+              <div class="ikea-caption">DISK LOCK &amp; WAV EXPORT</div>
+            </div>
+            <div class="ikea-svg-stage">
+              <svg viewBox="0 0 320 105" aria-label="Step 6: 5 floppy disk memory slots, 1-second hold lock protection, and WAV audio file export">
+                <!-- Floppy Disk Icon -->
+                <path d="M22 18 H72 L82 28 V86 H22 Z" fill="#242220" stroke="#242220" stroke-width="2"/>
+                <rect x="34" y="18" width="28" height="20" fill="#D6D0C2" stroke="none"/>
+                <rect x="30" y="52" width="44" height="28" rx="2" fill="#F4F0E6" stroke="none"/>
+                <text x="52" y="71" text-anchor="middle" font-size="11" font-weight="900" fill="#242220" stroke="none">DISK 1-5</text>
+
+                <!-- Lock Hold 1s -->
+                <rect x="102" y="26" width="84" height="52" rx="5" fill="#D6D0C2" stroke="#242220" stroke-width="2.5"/>
+                <text x="144" y="48" text-anchor="middle" font-size="12" font-weight="900" fill="#242220" stroke="none">🔒 LOCK</text>
+                <rect x="114" y="58" width="60" height="8" rx="2" fill="#0B140E" stroke="none"/>
+                <rect x="114" y="58" width="44" height="8" rx="2" fill="#00E676" stroke="none"/>
+                <text x="144" y="75" text-anchor="middle" font-size="8" font-weight="900" fill="#595349" stroke="none">HOLD 1s UNLOCK</text>
+
+                <!-- Arrow to WAV -->
+                <path d="M196 52 H218" stroke-width="2.5"/>
+                <polyline points="212,46 220,52 212,58"/>
+
+                <!-- WAV Export File -->
+                <rect x="226" y="20" width="78" height="64" rx="5" fill="#B8332A" stroke="#242220" stroke-width="2.5"/>
+                <text x="265" y="48" text-anchor="middle" font-size="15" font-weight="900" fill="#FFF" stroke="none">.WAV</text>
+                <path d="M265 54 V74 M257 66 L265 74 L273 66" stroke="#FFF" stroke-width="2.5" fill="none"/>
+              </svg>
+            </div>
+            <div class="ikea-micro-hint">
+              <span>5 SLOTS + 1s LOCK + .WAV RENDER</span>
+              <span class="ja">5曲保存＆誤消去ロック ／ 高音質WAV書き出し</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- =========================================================
+             5 Interchangeable Hardware Skins Visual Bar
+             ========================================================= -->
+        <div class="section-head">
+          <h2>🎨 5 HARDWARE SKINS // 着せ替え筐体テーマ</h2>
+          <span class="section-code">INSTANT SHELL SWITCH</span>
+        </div>
+
+        <div class="skin-showcase" aria-label="5 Selectable Hardware Themes">
+          <div class="skin-card">
+            <div class="skin-preview skin-oldpc">
+              <div class="skin-scope-dot" style="color:#33FF66;"></div>
+            </div>
+            <div class="skin-name">1. OLD-PC</div>
+            <div class="skin-tag">Retro Ivory &amp; CRT</div>
+          </div>
+
+          <div class="skin-card">
+            <div class="skin-preview skin-normal">
+              <div class="skin-scope-dot" style="color:#00E5FF;"></div>
+            </div>
+            <div class="skin-name">2. Normal</div>
+            <div class="skin-tag">Dark Machined Metal</div>
+          </div>
+
+          <div class="skin-card">
+            <div class="skin-preview skin-cyber">
+              <div class="skin-scope-dot" style="color:#00FF66;"></div>
+            </div>
+            <div class="skin-name">3. Cyberpunk</div>
+            <div class="skin-tag">Hazard &amp; Vector</div>
+          </div>
+
+          <div class="skin-card">
+            <div class="skin-preview skin-steam">
+              <div class="skin-scope-dot" style="color:#FFAE42;"></div>
+            </div>
+            <div class="skin-name">4. Steampunk</div>
+            <div class="skin-tag">Walnut &amp; Brass</div>
+          </div>
+
+          <div class="skin-card">
+            <div class="skin-preview skin-kidspop">
+              <div class="skin-scope-dot" style="color:#4CC9F0;"></div>
+            </div>
+            <div class="skin-name">5. Kids POP</div>
+            <div class="skin-tag">90s Arcade Candy</div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             Multi-language Legal & Studio Portal Cards
+             ========================================================= -->
+        <div class="section-head">
+          <h2>🌐 LEGAL &amp; PORTAL // 規約・プライバシー・公式ポータル</h2>
+          <span class="section-code">MULTI-LANGUAGE SUPPORT</span>
+        </div>
+
+        <nav class="legal-grid" aria-label="Legal Documents and Official Portal">
+          <!-- 多言語プライバシーポリシー -->
+          <a href="https://mizotan.github.io/privacypolicy/" class="pc98-ext-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span class="ext-title">PRIVACY POLICY</span>
+            <span class="ext-sub">多言語プライバシーポリシー</span>
+          </a>
+
+          <!-- 多言語利用規約 -->
+          <a href="https://mizotan.github.io/privacypolicy/terms" class="pc98-ext-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="14" y2="17"/>
+            </svg>
+            <span class="ext-title">TERMS OF USE</span>
+            <span class="ext-sub">多言語利用規約</span>
+          </a>
+
+          <!-- 盆栽企画 公式ポータル -->
+          <a href="https://mizotan.github.io/bonsaiproject/" class="pc98-ext-card">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+            </svg>
+            <span class="ext-title">BONSAI PROJECT</span>
+            <span class="ext-sub">盆栽企画 公式ポータル</span>
+          </a>
+        </nav>
+
+      </div>
+
+      <!-- フッター -->
+      <footer class="manual-footer">
+        <a href="https://mizotan.github.io/bonsaiproject/" class="brand-credit" title="BONSAI PROJECT Official Portal">
+          <img src="rogo.png" alt="BONSAI PROJECT (盆栽企画)" class="brand-logo-mini" onerror="this.src='https://mizotan.github.io/bonsaiproject/rogo.png'">
+          <div>
+            <div class="brand-text-title">BONSAI PROJECT — 盆栽企画</div>
+            <div class="brand-text-sub">Experimental App Development &amp; Creative Studio</div>
+          </div>
+        </a>
+
+        <div class="footer-meta">
+          <div>Free App (Ad-supported) // Contact: <a href="mailto:bonsai.project.2026@gmail.com">bonsai.project.2026@gmail.com</a></div>
+          <div>&copy; 2026 BONSAI PROJECT All Rights Reserved.</div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Web Audio API ミニ試聴シンセ（ページ上で実際にピポ音が鳴るギミック） -->
+  <script>
+    let demoCtx = null;
+    function getDemoAudio() {
+      if (!demoCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        demoCtx = new AudioCtx();
+      }
+      if (demoCtx.state === 'suspended') demoCtx.resume();
+      return demoCtx;
+    }
+
+    function playDemoBeep(freq, dur, type) {
+      try {
+        const ctx = getDemoAudio();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'square';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.18, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function playDemoChord() {
+      playDemoBeep(523.25, 0.18, 'square');   // C5
+      setTimeout(() => playDemoBeep(659.25, 0.18, 'square'), 70);   // E5
+      setTimeout(() => playDemoBeep(783.99, 0.24, 'triangle'), 140); // G5
+      setTimeout(() => playDemoBeep(1046.50, 0.32, 'square'), 210);  // C6
+    }
+  </script>
+</body>
+</html>
