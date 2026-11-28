@@ -28,13 +28,13 @@
   <meta property="og:title" content="Pi-po Ver.98 — Handheld 8-Bit Chiptune Studio">
   <meta property="og:description" content="Touch. Beep. Groove. Visual Assembly Manual &amp; Official Portal for Pi-po Ver.98 by BONSAI PROJECT (盆栽企画).">
   <meta property="og:url" content="https://mizotan.github.io/pipo98/">
-  <meta property="og:image" content="https://mizotan.github.io/pipo98/app-icon.png">
+  <meta property="og:image" content="https://mizotan.github.io/pipo98/1024x500.png">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pi-po Ver.98 — Handheld 8-Bit Chiptune Studio">
   <meta name="twitter:description" content="8-Bit PSG Synthesizer &amp; 3-CH Sequencer. Visual Quick-Start Manual.">
-  <meta name="twitter:image" content="https://mizotan.github.io/pipo98/app-icon.png">
+  <meta name="twitter:image" content="https://mizotan.github.io/pipo98/1024x500.png">
 
   <!-- 5. 構造化データ (JSON-LD / Schema.org) -->
   <script type="application/ld+json">
@@ -43,7 +43,7 @@
     "@type": "SoftwareApplication",
     "name": "Pi-po Ver.98",
     "url": "https://mizotan.github.io/pipo98/",
-    "image": "https://mizotan.github.io/pipo98/app-icon.png",
+    "image": "https://mizotan.github.io/pipo98/1024x500.png",
     "applicationCategory": "MusicApplication",
     "operatingSystem": "Android",
     "description": "Handheld 8-bit chiptune synthesizer and 3-channel sequencer with 5 hardware skins and WAV export.",
@@ -418,7 +418,7 @@
 
     /* =========================================================
        IKEA-Style Assembly Manual Grid (Non-Verbal Visual Guide)
-       ========================================================= */
+    ========================================================= */
     .ikea-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -511,7 +511,7 @@
 
     /* =========================================================
        5 Hardware Shell Skins Visual Swatch Bar
-       ========================================================= */
+    ========================================================= */
     .skin-showcase {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -583,7 +583,7 @@
 
     /* =========================================================
        Interactive Sound Preview Bar (Optional Web Audio Beep)
-       ========================================================= */
+    ========================================================= */
     .demo-synth-bar {
       background: var(--crt-bg);
       color: var(--crt-green);
@@ -633,7 +633,7 @@
 
     /* =========================================================
        Legal & Official Portal Navigation (IKEA Tool Parts Style)
-       ========================================================= */
+    ========================================================= */
     .legal-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -871,7 +871,7 @@
 
         <!-- =========================================================
              IKEA-Style Non-Verbal Visual Manual (6 Steps)
-             ========================================================= -->
+        ========================================================= -->
         <div class="section-head">
           <h2>🔧 HOW IT WORKS // 組み立て式ビジュアル図解</h2>
           <span class="section-code">NO TEXT NEEDED — FOLLOW THE ARROWS</span>
@@ -1110,7 +1110,7 @@
 
         <!-- =========================================================
              5 Interchangeable Hardware Skins Visual Bar
-             ========================================================= -->
+        ========================================================= -->
         <div class="section-head">
           <h2>🎨 5 HARDWARE SKINS // 着せ替え筐体テーマ</h2>
           <span class="section-code">INSTANT SHELL SWITCH</span>
@@ -1160,7 +1160,7 @@
 
         <!-- =========================================================
              Multi-language Legal & Studio Portal Cards
-             ========================================================= -->
+        ========================================================= -->
         <div class="section-head">
           <h2>🌐 LEGAL &amp; PORTAL // 規約・プライバシー・公式ポータル</h2>
           <span class="section-code">MULTI-LANGUAGE SUPPORT</span>
@@ -1251,10 +1251,10 @@
     }
 
     function playDemoChord() {
-      playDemoBeep(523.25, 0.18, 'square');   // C5
-      setTimeout(() => playDemoBeep(659.25, 0.18, 'square'), 70);   // E5
+      playDemoBeep(523.25, 0.18, 'square'); // C5
+      setTimeout(() => playDemoBeep(659.25, 0.18, 'square'), 70); // E5
       setTimeout(() => playDemoBeep(783.99, 0.24, 'triangle'), 140); // G5
-      setTimeout(() => playDemoBeep(1046.50, 0.32, 'square'), 210);  // C6
+      setTimeout(() => playDemoBeep(1046.50, 0.32, 'square'), 210); // C6
     }
   </script>
 </body>
