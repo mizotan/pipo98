@@ -329,6 +329,65 @@
       transform: translate(1px, 1px);
       box-shadow: 2px 2px 0 var(--ink);
     }
+    .btn-manual-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--paper-card);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--border-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-manual-outline:hover {
+      background: #FFF;
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* 先行プレイ（クローズドテスト）案内ボックス */
+    .tester-manual-box {
+      background: var(--paper-card);
+      border: 2.5px solid var(--ink);
+      border-radius: 4px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+      box-shadow: 5px 5px 0 rgba(36, 34, 32, 0.16);
+    }
+    .tester-manual-lead {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .tester-manual-en {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .tester-manual-steps {
+      background: var(--paper-bg);
+      border: 1.5px dashed var(--ink);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      line-height: 1.75;
+    }
+    .tester-manual-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .tester-manual-note {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
 
     /* メインコンテンツ領域 */
     .manual-body {
@@ -748,6 +807,9 @@
               <span class="status-dot"></span>
               GOOGLE PLAY : COMING SOON
             </span>
+            <a href="#tester-section" class="btn-play-store">
+              ▶ 先行プレイ（クローズドテスト）参加 ↓
+            </a>
             <!-- ★ストア公開時は以下のコメントアウトを解除してください -->
             <!--
             <a href="https://play.google.com/store/apps/details?id=com.bonsai.pipo98" class="btn-play-store">
@@ -771,6 +833,41 @@
             <button type="button" class="demo-pad-btn" onclick="playDemoChord()">▶ 3-CH CHORD</button>
           </div>
         </div>
+
+        <!-- 先行プレイ（クローズドテスト）のご案内 -->
+        <section id="tester-section" aria-label="Early Access Closed Testing">
+          <div class="section-head">
+            <h2>📱 EARLY ACCESS // 先行プレイ（クローズドテスト）のご案内</h2>
+            <span class="section-code">FREE TEST PROGRAM</span>
+          </div>
+
+          <div class="tester-manual-box">
+            <p class="tester-manual-lead">
+              現在『Pi-po Ver.98』は Google Play ストア公開に向けた先行プレイ（クローズドテスト）を実施しております。下記2ステップでどなたでも無料でご参加いただけます。
+            </p>
+            <p class="tester-manual-en" lang="en">
+              "Pi-po Ver.98" is currently in Google Play Early Access (Closed Testing). Anyone can join for free in two simple steps below.
+            </p>
+            <div class="tester-manual-steps">
+              <strong>1.</strong> まず「先行プレイ（クローズドテスト）に参加（Googleグループ）」からグループへ参加<br>
+              <strong>2.</strong> 下の「先行プレイ / クローズドテスト参加URL」または「Google Playで開く」からアプリを入手
+            </div>
+            <div class="tester-manual-actions">
+              <a href="https://groups.google.com/g/bonsaiproject2026/about" class="btn-play-store" target="_blank" rel="noopener noreferrer">
+                ① 先行プレイ（クローズドテスト）に参加（Googleグループ） →
+              </a>
+              <a href="https://play.google.com/apps/testing/com.bonsai.pipo98" class="btn-manual-outline" target="_blank" rel="noopener noreferrer">
+                ② For Closed Testers (先行プレイ / クローズドテスト参加URL) →
+              </a>
+              <a href="https://play.google.com/store/apps/details?id=com.bonsai.pipo98" class="btn-manual-outline" target="_blank" rel="noopener noreferrer">
+                Google Playで開く →
+              </a>
+            </div>
+            <p class="tester-manual-note">
+              ※Googleアカウントでログインして参加する簡単な仕組みです（無料・いつでも退会できます）。
+            </p>
+          </div>
+        </section>
 
         <!-- =========================================================
              IKEA-Style Non-Verbal Visual Manual (6 Steps)
@@ -1081,7 +1178,7 @@
           </a>
 
           <!-- 多言語利用規約 -->
-          <a href="https://mizotan.github.io/privacypolicy/terms" class="pc98-ext-card">
+          <a href="https://mizotan.github.io/terms/" class="pc98-ext-card">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
