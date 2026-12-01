@@ -42,6 +42,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Pi-po Ver.98",
+    "alternateName": "ピポ！バージョン98",
     "url": "https://mizotan.github.io/pipo98/",
     "image": "https://mizotan.github.io/pipo98/1024x500.png",
     "applicationCategory": "MusicApplication",
@@ -758,6 +759,45 @@
         text-align: center;
       }
     }
+
+    .tester-qr-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .tester-qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 1.5px solid #222222;
+      border-radius: 6px;
+    }
+    .tester-qr-card img {
+      width: 104px;
+      height: 104px;
+      display: block;
+    }
+    .tester-qr-card span {
+      font-size: 11px;
+      font-weight: 700;
+      color: #222222;
+      text-align: center;
+    }
+    @media (max-width: 540px) {
+      .tester-manual-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .tester-manual-actions a {
+        width: 100%;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -849,22 +889,29 @@
               "Pi-po Ver.98" is currently in Google Play Early Access (Closed Testing). Anyone can join for free in two simple steps below.
             </p>
             <div class="tester-manual-steps">
-              <strong>1.</strong> まず「先行プレイ（クローズドテスト）に参加（Googleグループ）」からグループへ参加<br>
-              <strong>2.</strong> 下の「先行プレイ / クローズドテスト参加URL」または「Google Playで開く」からアプリを入手
+              <strong>1.</strong> 「① 先行プレイに登録（初回のみ / Googleグループへ登録）」からグループへ参加<br>
+              <strong>2.</strong> 「② 登録後DL」またはスマホ用QRコードからアプリを入手（※初回はリンク先の「テスターになる」をタップ）
             </div>
             <div class="tester-manual-actions">
-              <a href="https://groups.google.com/g/bonsaiproject2026/about" class="btn-play-store" target="_blank" rel="noopener noreferrer">
-                ① 先行プレイ（クローズドテスト）に参加（Googleグループ） →
+              <a href="https://groups.google.com/g/bonsaiproject2026/" class="btn-manual-outline" target="_blank" rel="noopener noreferrer">
+                ① 先行プレイに登録（初回のみ / Googleグループへ登録）
               </a>
-              <a href="https://play.google.com/apps/testing/com.bonsai.pipo98" class="btn-manual-outline" target="_blank" rel="noopener noreferrer">
-                ② For Closed Testers (先行プレイ / クローズドテスト参加URL) →
-              </a>
-              <a href="https://play.google.com/store/apps/details?id=com.bonsai.pipo98" class="btn-manual-outline" target="_blank" rel="noopener noreferrer">
-                Google Playで開く →
+              <a href="https://play.google.com/apps/testing/com.bonsai.pipo98" class="btn-play-store" target="_blank" rel="noopener noreferrer">
+                ② 登録後DL（テスト参加＆ダウンロード） →
               </a>
             </div>
+            <div class="tester-qr-grid">
+              <div class="tester-qr-card">
+                <img src="qr_bonsaiproject2026.png" alt="先行プレイ登録（Googleグループ）スマホ用QRコード" onerror="this.parentElement.style.display='none';">
+                <span>① 先行プレイ登録QR<br>（初回のみ）</span>
+              </div>
+              <div class="tester-qr-card">
+                <img src="qr_pipo98.png" alt="Pi-po Ver.98 登録後DL用QRコード" onerror="this.parentElement.style.display='none';">
+                <span>② 登録後DL用QR<br>（Pi-po Ver.98）</span>
+              </div>
+            </div>
             <p class="tester-manual-note">
-              ※Googleアカウントでログインして参加する簡単な仕組みです（無料・いつでも退会できます）。
+              ※Googleアカウントでログインして参加する無料・いつでも退会できる仕組みです。
             </p>
           </div>
         </section>
